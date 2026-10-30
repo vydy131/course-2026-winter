@@ -1,0 +1,51 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node.js and frontend
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Tests and runtime data
+coverage/
+playwright-report/
+test-results/
+logs/
+*.log
+*.sqlite3
+postgres-data/
+
+# Temporary files
+*.tmp
+*.temp
+*~
