@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "Гость" as guest
+actor "Избиратель" as voter
+actor "Организатор" as organizer
+actor "Администратор" as admin
+actor "Серверное время" as timer
+
+rectangle "Transparent Vote" {
+  usecase "Зарегистрироваться\nи войти" as auth
+  usecase "Просмотреть публичные\nрезультаты и реестр" as publicResults
+  usecase "Проверить квитанцию" as verifyReceipt
+  usecase "Получить одноразовый\nтокен участия" as getToken
+  usecase "Подать и сохранить\nквитанцию голоса" as castVote
+  usecase "Настроить голосование\nи список допуска" as configure
+  usecase "Запланировать или\nотменить голосование" as schedule
+  usecase "Просмотреть явку" as turnout
+  usecase "Опубликовать результаты" as publish
+  usecase "Скачать экспорт и\nпроверить целостность" as verifyAll
+  usecase "Управлять пользователями" as users
+  usecase "Просмотреть аудит" as audit
+  usecase "Открыть голосование" as open
+  usecase "Закрыть приём бюллетеней" as close
+}
+
+guest -- auth
+guest -- publicResults
+guest -- verifyReceipt
+guest -- verifyAll
+voter -- getToken
+voter -- castVote
+voter -- verifyReceipt
+organizer -- configure
+organizer -- schedule
+organizer -- turnout
+organizer -- publish
+organizer -- publicResults
+admin -- users
+admin -- audit
+timer -- open
+timer -- close
+
+castVote ..> getToken : <<include>>
+publish ..> close : <<include>>
+verifyAll ..> publicResults : <<include>>
+@enduml

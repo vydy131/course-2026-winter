@@ -1,0 +1,44 @@
+@startuml
+skinparam state {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  ArrowColor #475569
+}
+
+[*] --> DRAFT : создание черновика
+DRAFT --> SCHEDULED : планирование организатором\nпосле валидации
+SCHEDULED --> ACTIVE : наступило opens_at
+ACTIVE --> CLOSED : наступило closes_at\nи сформирована контрольная точка
+CLOSED --> PUBLISHED : публикация организатором\nпосле проверки цепочки
+DRAFT --> CANCELLED : отмена с причиной
+SCHEDULED --> CANCELLED : отмена с причиной
+ACTIVE --> CANCELLED : отмена с причиной
+CLOSED --> CANCELLED : отмена до публикации
+PUBLISHED --> [*]
+CANCELLED --> [*]
+
+note right of DRAFT
+  Можно менять вопрос,
+  варианты, сроки и допуск
+end note
+
+note right of SCHEDULED
+  Параметры неизменяемы,
+  приём ещё не начат
+end note
+
+note right of ACTIVE
+  Выдача токенов,
+  атомарный приём бюллетеней
+end note
+
+note right of CLOSED
+  Приём запрещён,
+  итоги ещё не публичны
+end note
+
+note right of PUBLISHED
+  Публичны результаты,
+  реестр и экспорт
+end note
+@enduml
