@@ -1,0 +1,28 @@
+@startuml
+title C4 Level 2 — Containers
+left to right direction
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "Пользователь /\nнаблюдатель" as user
+rectangle "Browser\n[Chrome, Firefox, Safari]" as browser
+rectangle "React SPA\n[TypeScript, Vite]" as spa
+rectangle "Nginx\n[Reverse proxy]" as nginx
+rectangle "FastAPI backend\n[Python, modular monolith]" as api
+rectangle "Lifecycle worker\n[Async task in backend]" as worker
+database "PostgreSQL\n[ACID, constraints, triggers]" as db
+rectangle "Key storage\n[Read-only PEM volume]" as keys
+rectangle "Independent verifier\n[Python CLI]" as verifier
+
+user --> browser : HTTPS
+browser --> spa : загрузка интерфейса
+spa --> nginx : статические файлы
+browser --> nginx : REST /api/v1
+nginx --> api : HTTP
+api --> db : SQLAlchemy / SQL
+worker --> db : открытие и закрытие
+api --> keys : Ed25519 sign
+user --> verifier : экспортированный JSON
+@enduml

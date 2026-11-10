@@ -1,0 +1,24 @@
+@startuml
+title C4 Level 1 — System Context
+left to right direction
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "Избиратель" as voter
+actor "Организатор" as organizer
+actor "Администратор" as admin
+actor "Наблюдатель" as observer
+rectangle "Transparent Vote\n[Программная система]\nПроведение и проверка голосований" as system
+rectangle "Независимый проверщик\n[CLI]\nПроверка JSON-экспорта" as verifier
+rectangle "Внешний канал публикации\n[Ручной процесс]\nFingerprint и head_hash" as external
+
+voter --> system : участвует, получает квитанцию
+organizer --> system : настраивает и публикует
+admin --> system : управляет пользователями, аудит
+observer --> system : получает публичный экспорт
+observer --> verifier : запускает проверку
+system --> observer : обезличенный JSON
+system --> external : контрольные значения
+@enduml

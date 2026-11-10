@@ -1,0 +1,57 @@
+@startuml
+title C4 Level 3 — Backend Components
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+actor "React SPA" as spa
+package "API layer" {
+  component "Routers\nPydantic validation" as routers
+  component "Auth dependencies\nRBAC" as authz
+  component "Error and logging\nmiddleware" as middleware
+}
+package "Application services" {
+  component "ElectionService" as elections
+  component "EligibilityService" as eligibility
+  component "BallotService" as ballots
+  component "ResultService" as results
+  component "AuditService" as audit
+}
+package "Verification domain" {
+  component "JCS canonicalization" as jcs
+  component "Hash chain" as chain
+  component "Receipt / checkpoint\nEd25519 signer" as signer
+  component "Export builder" as export
+}
+package "Persistence" {
+  component "Repositories\nSQLAlchemy" as repos
+  database "PostgreSQL" as db
+}
+component "KeyProvider" as keyProvider
+rectangle "PEM key storage" as keyStorage
+
+spa --> middleware : JSON REST
+middleware --> routers
+routers --> authz
+routers --> elections
+routers --> eligibility
+routers --> ballots
+routers --> results
+ballots --> chain
+ballots --> signer
+results --> chain
+results --> export
+signer --> jcs
+export --> jcs
+signer --> keyProvider
+keyProvider --> keyStorage
+elections --> repos
+eligibility --> repos
+ballots --> repos
+results --> repos
+audit --> repos
+elections --> audit
+results --> audit
+repos --> db
+@enduml
