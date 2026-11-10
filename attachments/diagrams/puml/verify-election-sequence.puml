@@ -1,0 +1,34 @@
+@startuml
+skinparam sequence {
+  ArrowColor #475569
+  LifeLineBorderColor #334155
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
+}
+
+actor "Наблюдатель" as observer
+participant "Публичный API" as api
+participant "Экспорт JSON" as export
+participant "Независимый\nпроверщик" as verifier
+participant "Внешний источник\nfingerprint" as trusted
+
+observer -> api : GET /elections/{id}/export.json
+api --> observer : реестр, результаты, checkpoint, public_key
+observer -> export : сохранить файл
+observer -> verifier : verify export.json\n--trusted-fingerprint ...
+verifier -> export : прочитать данные
+verifier -> verifier : JCS(config), SHA256\nпроверить config_hash
+loop каждый бюллетень по sequence
+  verifier -> verifier : проверить previous_hash\nSHA256(JCS(payload))
+end
+verifier -> verifier : проверить count и head_hash
+verifier -> verifier : проверить Ed25519 checkpoint
+verifier -> verifier : пересчитать counts и leaders
+verifier -> trusted : сопоставить fingerprint
+trusted --> verifier : доверенное значение совпадает
+alt все проверки успешны
+  verifier --> observer : VALID, код 0\nfingerprint и head_hash
+else любая ошибка
+  verifier --> observer : INVALID + причина\nненулевой код
+end
+@enduml

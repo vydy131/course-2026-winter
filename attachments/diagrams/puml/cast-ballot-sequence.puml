@@ -1,0 +1,41 @@
+@startuml
+skinparam sequence {
+  ArrowColor #475569
+  LifeLineBorderColor #334155
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
+}
+
+actor "Избиратель" as voter
+participant "React SPA" as spa
+participant "Ballot API" as api
+participant "BallotService" as service
+database "PostgreSQL" as db
+participant "Ed25519 key" as key
+
+voter -> spa : выбор и подтверждение
+spa -> spa : создать ballot_id UUID
+spa -> api : POST /ballots\nballot_id, option_id, token
+api -> service : cast_ballot(command)
+service -> db : BEGIN; SELECT election FOR UPDATE
+service -> db : проверить ballot_id, токен, допуск и вариант
+alt новый допустимый бюллетень
+  service -> service : sequence = last + 1\nSHA256(JCS(payload))
+  service -> db : INSERT ballot\nUPDATE election head и sequence\nUPDATE token и eligibility
+  service -> key : подписать JCS(receipt_payload)
+  key --> service : signature
+  service -> db : INSERT receipt; COMMIT
+  service --> api : receipt
+  api --> spa : 201 Created + receipt
+  spa -> voter : экран сохранения квитанции
+else повтор с тем же ballot_id и option_id
+  service -> db : SELECT ballot и receipt
+  service -> db : COMMIT без изменений
+  service --> api : исходная receipt
+  api --> spa : 200 OK + receipt
+else ошибка проверки
+  service -> db : ROLLBACK
+  service --> api : доменная ошибка
+  api --> spa : 4xx без сохранения бюллетеня
+end
+@enduml
