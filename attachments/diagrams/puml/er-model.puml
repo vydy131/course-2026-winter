@@ -1,0 +1,122 @@
+@startuml
+title ER — Transparent Vote
+skinparam entity {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+hide circle
+hide methods
+
+entity users {
+  * id : UUID <<PK>>
+  --
+  * email : CITEXT <<UQ>>
+  * password_hash : VARCHAR
+  * role : user_role
+  * is_active : BOOLEAN
+}
+
+entity verification_keys {
+  * key_id : VARCHAR <<PK>>
+  --
+  * public_key : BYTEA[32]
+  * fingerprint : BYTEA[32] <<UQ>>
+}
+
+entity elections {
+  * id : UUID <<PK>>
+  --
+  * organizer_id : UUID <<FK>>
+  * status : election_status
+  * opens_at : TIMESTAMPTZ
+  * closes_at : TIMESTAMPTZ
+  signing_key_id : VARCHAR <<FK>>
+  config_hash : BYTEA[32]
+  head_hash : BYTEA[32]
+  * last_ballot_sequence : BIGINT
+}
+
+entity election_options {
+  * id : UUID <<PK>>
+  --
+  * election_id : UUID <<FK>>
+  * label : VARCHAR
+  * position : INTEGER
+}
+
+entity eligibilities {
+  * id : UUID <<PK>>
+  --
+  * election_id : UUID <<FK>>
+  * user_id : UUID <<FK>>
+  * has_voted : BOOLEAN
+}
+
+entity participation_tokens {
+  * id : UUID <<PK>>
+  --
+  * eligibility_id : UUID <<FK>>
+  * token_hash : BYTEA[32] <<UQ>>
+  * status : token_status
+}
+
+entity ballots {
+  * id : UUID <<PK>>
+  --
+  * election_id : UUID <<FK>>
+  * option_id : UUID <<FK>>
+  * sequence : BIGINT
+  * previous_hash : BYTEA[32]
+  * ballot_hash : BYTEA[32] <<UQ>>
+}
+
+entity receipts {
+  * ballot_id : UUID <<PK,FK>>
+  --
+  * payload : JSONB
+  * signature : BYTEA[64]
+}
+
+entity signed_checkpoints {
+  * election_id : UUID <<PK,FK>>
+  --
+  * payload : JSONB
+  * signature : BYTEA[64]
+}
+
+entity election_results {
+  * election_id : UUID <<PK,FK>>
+  --
+  * payload : JSONB
+}
+
+entity audit_events {
+  * id : UUID <<PK>>
+  --
+  actor_user_id : UUID <<FK>>
+  election_id : UUID <<FK>>
+  * action : VARCHAR
+  * request_id : UUID
+  * details : JSONB
+}
+
+users ||--o{ elections : organizer
+verification_keys ||--o{ elections : signs
+users ||--o{ eligibilities : admitted
+ elections ||--o{ eligibilities : scope
+eligibilities ||--o{ participation_tokens : rotates
+ elections ||--o{ election_options : contains
+ elections ||--o{ ballots : anonymous_registry
+ election_options ||--o{ ballots : selected
+ballots ||--|| receipts : receipt
+ elections ||--o| signed_checkpoints : final_checkpoint
+ elections ||--o| election_results : result_snapshot
+users ||--o{ audit_events : actor
+ elections ||--o{ audit_events : subject
+
+note bottom of ballots
+  Нет user_id, eligibility_id,
+  token_id, IP и public timestamp.
+  UPDATE / DELETE запрещены.
+end note
+@enduml
