@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+  <rect width="1440" height="880" fill="#f1f5f9"/>
+  <style>
+    .title{font:700 24px sans-serif;fill:#0f172a}.h{font:700 19px sans-serif;fill:#0f172a}.t{font:15px sans-serif;fill:#334155}.s{font:13px sans-serif;fill:#64748b}.b{font:600 15px sans-serif;fill:white}.hash{font:12px monospace;fill:#475569}.card{fill:white;stroke:#cbd5e1;rx:12}.button{fill:#1d4ed8;rx:6}.secondary{fill:#e2e8f0;rx:6}.bar{fill:#3b82f6;rx:4}
+  </style>
+  <text x="40" y="45" class="title">Transparent Vote — квитанция, результаты и организация</text>
+
+  <g transform="translate(40 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="55" class="h">✓ Бюллетень принят</text>
+    <text x="30" y="95" class="t">Сохраните квитанцию для проверки.</text>
+    <text x="30" y="145" class="s">Хеш бюллетеня</text>
+    <rect x="30" y="160" width="340" height="100" fill="#f8fafc" rx="8"/>
+    <text x="45" y="190" class="hash">a94a8fe5ccb19ba61c4c0873d391e987</text>
+    <text x="45" y="215" class="hash">982fbbd3d45c3a221ca9f34ccfd2c1f0</text>
+    <text x="45" y="240" class="hash">(пример интерфейсной строки)</text>
+    <text x="30" y="300" class="s">Номер в реестре: 42</text>
+    <text x="30" y="330" class="s">Ключ: local-2026-01</text>
+    <rect x="30" y="380" width="340" height="48" class="button"/><text x="145" y="411" class="b">Скачать JSON</text>
+    <rect x="30" y="445" width="340" height="48" class="secondary"/><text x="140" y="476" class="t">Скопировать хеш</text>
+    <text x="120" y="540" class="t">Проверить квитанцию →</text>
+    <text x="30" y="650" class="s">Выбранный вариант на этом экране</text><text x="30" y="675" class="s">и в публичной ссылке не отображается.</text>
+  </g>
+
+  <g transform="translate(520 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="50" class="h">Публичные результаты</text>
+    <text x="30" y="90" class="t">Всего бюллетеней: 100</text>
+    <text x="30" y="145" class="t">Первый вариант — 60</text><rect x="30" y="160" width="300" height="22" class="bar"/>
+    <text x="30" y="225" class="t">Второй вариант — 40</text><rect x="30" y="240" width="200" height="22" class="bar"/>
+    <rect x="30" y="310" width="340" height="48" class="button"/><text x="135" y="341" class="b">Скачать JSON</text>
+    <rect x="30" y="375" width="340" height="48" class="secondary"/><text x="150" y="406" class="t">Экспорт CSV</text>
+    <text x="30" y="475" class="s">Head hash и fingerprint ключа</text>
+    <text x="30" y="500" class="s">доступны с кнопками копирования.</text>
+    <text x="30" y="555" class="t">Обезличенный реестр ↓</text>
+    <rect x="30" y="580" width="340" height="100" fill="#f8fafc" rx="8"/>
+    <text x="45" y="615" class="s">№ · ballot_id · option_id · hash</text>
+    <text x="45" y="650" class="s">Проверка экспорта →</text>
+  </g>
+
+  <g transform="translate(1000 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="50" class="h">Панель организатора</text>
+    <text x="30" y="95" class="t">Статус: ACTIVE</text>
+    <text x="30" y="125" class="s">До закрытия: 2 ч 15 мин</text>
+    <rect x="30" y="160" width="340" height="105" fill="#f8fafc" rx="8"/>
+    <text x="50" y="195" class="t">Допущено: 20</text><text x="50" y="230" class="t">Принято прав участия: 7 · 35%</text>
+    <rect x="30" y="295" width="340" height="115" fill="#fff7ed" rx="8"/>
+    <text x="50" y="330" class="t">Распределение голосов скрыто</text>
+    <text x="50" y="360" class="s">до закрытия и публикации.</text>
+    <rect x="30" y="445" width="340" height="48" class="secondary"/><text x="135" y="476" class="t">Настройки недоступны</text>
+    <rect x="30" y="510" width="340" height="48" class="secondary"/><text x="120" y="541" class="t">Отменить голосование</text>
+    <text x="30" y="630" class="s">После закрытия появятся действия</text><text x="30" y="655" class="s">проверки и публикации итогов.</text>
+  </g>
+</svg>

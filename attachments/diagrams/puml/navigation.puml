@@ -1,0 +1,39 @@
+@startuml
+title Навигация Transparent Vote
+left to right direction
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+
+rectangle "Вход / регистрация" as auth
+rectangle "Мои голосования" as elections
+rectangle "Карточка голосования" as election
+rectangle "Выбор варианта" as vote
+rectangle "Подтверждение" as confirm
+rectangle "Квитанция" as receipt
+rectangle "Проверка квитанции" as verify
+rectangle "Публичные результаты" as public
+rectangle "Панель организатора" as organizer
+rectangle "Редактор черновика" as editor
+rectangle "Статус и явка" as status
+rectangle "Администрирование" as admin
+
+auth --> elections : успешный вход
+elections --> election
+ election --> vote : активно, есть право
+vote --> confirm : вариант выбран
+confirm --> vote : изменить
+confirm --> receipt : принято / повтор получен
+receipt --> verify
+verify --> public : реестр опубликован
+ election --> public : опубликовано
+organizer --> editor : создать / DRAFT
+organizer --> status
+editor --> status : запланировать
+status --> public : опубликовать
+status --> organizer : отменить
+public --> verify
+elections --> organizer : роль организатора
+elections --> admin : роль администратора
+@enduml

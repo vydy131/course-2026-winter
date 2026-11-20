@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+  <rect width="1440" height="880" fill="#f1f5f9"/>
+  <style>
+    .title{font:700 24px sans-serif;fill:#0f172a}.h{font:700 19px sans-serif;fill:#0f172a}.t{font:15px sans-serif;fill:#334155}.s{font:13px sans-serif;fill:#64748b}.b{font:600 15px sans-serif;fill:white}.card{fill:white;stroke:#cbd5e1;rx:12}.input{fill:white;stroke:#94a3b8;rx:6}.button{fill:#1d4ed8;rx:6}.option{fill:#eff6ff;stroke:#3b82f6;rx:8}
+  </style>
+  <text x="40" y="45" class="title">Transparent Vote — сценарий избирателя (low-fidelity)</text>
+
+  <g transform="translate(40 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="50" class="h">1. Вход</text>
+    <text x="30" y="110" class="t">Email</text><rect x="30" y="125" width="340" height="46" class="input"/>
+    <text x="30" y="205" class="t">Пароль</text><rect x="30" y="220" width="340" height="46" class="input"/>
+    <rect x="30" y="300" width="340" height="48" class="button"/><text x="155" y="331" class="b">Войти</text>
+    <text x="105" y="385" class="t">Создать учётную запись</text>
+    <rect x="30" y="610" width="340" height="90" fill="#f8fafc" rx="8"/>
+    <text x="50" y="645" class="s">Ошибки выводятся рядом с формой.</text>
+    <text x="50" y="670" class="s">Пароль не сохраняется браузером SPA.</text>
+  </g>
+
+  <g transform="translate(520 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="50" class="h">2. Мои голосования</text>
+    <rect x="30" y="90" width="340" height="150" fill="#f8fafc" rx="8"/>
+    <text x="50" y="125" class="t">Выбор направления проекта</text>
+    <text x="50" y="155" class="s">Активно · до 31.12.2026, 18:00</text>
+    <rect x="50" y="180" width="150" height="38" class="button"/><text x="71" y="205" class="b">Участвовать</text>
+    <rect x="30" y="265" width="340" height="120" fill="#f8fafc" rx="8"/>
+    <text x="50" y="300" class="t">Предстоящее голосование</text>
+    <text x="50" y="330" class="s">Откроется 05.01.2027</text>
+    <rect x="30" y="410" width="340" height="120" fill="#f8fafc" rx="8"/>
+    <text x="50" y="445" class="t">Завершённое голосование</text>
+    <text x="50" y="475" class="s">Голос принят · результаты опубликованы</text>
+    <text x="30" y="650" class="t">Проверить квитанцию →</text>
+  </g>
+
+  <g transform="translate(1000 80)">
+    <rect width="400" height="740" class="card"/>
+    <text x="30" y="50" class="h">3. Выбор варианта</text>
+    <text x="30" y="90" class="t">Выберите один вариант.</text>
+    <text x="30" y="115" class="s">После отправки изменить выбор нельзя.</text>
+    <rect x="30" y="150" width="340" height="65" class="option"/><text x="55" y="190" class="t">◉ Первый вариант</text>
+    <rect x="30" y="230" width="340" height="65" class="input"/><text x="55" y="270" class="t">○ Второй вариант</text>
+    <rect x="30" y="330" width="340" height="125" fill="#fff7ed" rx="8"/>
+    <text x="50" y="365" class="t">Подтверждение</text>
+    <text x="50" y="395" class="s">Ваш выбор: «Первый вариант»</text>
+    <text x="50" y="425" class="s">Потребуется отдельное подтверждение.</text>
+    <rect x="30" y="500" width="340" height="48" class="button"/><text x="100" y="531" class="b">Подтвердить и отправить</text>
+    <text x="130" y="590" class="t">← Вернуться к выбору</text>
+  </g>
+</svg>
