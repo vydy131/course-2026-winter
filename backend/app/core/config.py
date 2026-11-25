@@ -1,0 +1,29 @@
+from functools import lru_cache
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    app_env: str = "development"
+    app_debug: bool = True
+    app_secret_key: str = Field(
+        default="development-only-secret-key-change-me", min_length=32
+    )
+    database_url: str = "postgresql+psycopg://voting:voting@localhost:5432/voting"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_seconds: int = 3600
+    signing_private_key_path: str = "./keys/ed25519-private.pem"
+    signing_key_id: str = "local-2026-01"
+    cors_origins: str = "http://localhost:5173"
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
