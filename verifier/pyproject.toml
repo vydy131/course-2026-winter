@@ -1,0 +1,29 @@
+[project]
+name = "transparent-vote-verifier"
+version = "1.0.0"
+description = "Independent verifier for Transparent Vote v1 exports"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "cryptography>=44,<50",
+  "rfc8785>=0.1,<1",
+]
+
+[project.scripts]
+transparent-vote-verify = "transparent_vote_verifier.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.9,<1"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
