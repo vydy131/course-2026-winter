@@ -9,10 +9,8 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     app_debug: bool = True
-    app_secret_key: str = Field(
-        default="development-only-secret-key-change-me", min_length=32
-    )
-    database_url: str = "postgresql+psycopg://voting:voting@localhost:5432/voting"
+    app_secret_key: str = Field(default="development-only-secret-key-change-me", min_length=32)
+    database_url: str = "postgresql+psycopg://voting:voting@localhost:55432/voting"
     jwt_algorithm: str = "HS256"
     jwt_expire_seconds: int = 3600
     signing_private_key_path: str = "./keys/ed25519-private.pem"
