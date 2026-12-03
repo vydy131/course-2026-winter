@@ -1,7 +1,11 @@
-from fastapi import FastAPI
+import uuid
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.errors import add_error_handlers
 from app.core.config import get_settings
+from app.modules.auth.router import router as auth_router
 
 settings = get_settings()
 app = FastAPI(
@@ -10,6 +14,8 @@ app = FastAPI(
     docs_url="/docs" if settings.app_debug else None,
     redoc_url=None,
 )
+add_error_handlers(app)
+app.include_router(auth_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
@@ -17,6 +23,14 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
 )
+
+
+@app.middleware("http")
+async def request_id_middleware(request: Request, call_next):  # type: ignore[no-untyped-def]
+    request.state.request_id = request.headers.get("X-Request-ID", str(uuid.uuid4()))
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = request.state.request_id
+    return response
 
 
 @app.get("/health/live", tags=["health"])
