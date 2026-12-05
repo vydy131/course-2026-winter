@@ -6,6 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.errors import add_error_handlers
 from app.core.config import get_settings
 from app.modules.auth.router import router as auth_router
+from app.modules.ballots.router import router as ballots_router
+from app.modules.elections.router import router as elections_router
+from app.modules.public.router import router as public_router
+from app.modules.users.router import router as users_router
 
 settings = get_settings()
 app = FastAPI(
@@ -16,6 +20,10 @@ app = FastAPI(
 )
 add_error_handlers(app)
 app.include_router(auth_router)
+app.include_router(elections_router)
+app.include_router(ballots_router)
+app.include_router(public_router)
+app.include_router(users_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
