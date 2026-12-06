@@ -9,7 +9,14 @@ from sqlalchemy.orm import Session
 
 from app.api.errors import DomainError
 from app.core.database import get_db
-from app.models import Ballot, Election, ElectionResult, ElectionStatus, SignedCheckpoint
+from app.models import (
+    Ballot,
+    Election,
+    ElectionOption,
+    ElectionResult,
+    ElectionStatus,
+    SignedCheckpoint,
+)
 from app.modules.verification.crypto import KeyProvider
 from app.modules.verification.service import build_export, checkpoint_data, verify_chain
 
@@ -30,9 +37,18 @@ def results(election_id: uuid.UUID, db: Session = Depends(get_db)) -> dict[str, 
     checkpoint = db.get(SignedCheckpoint, election.id)
     if result is None or checkpoint is None:
         raise DomainError(409, "INTEGRITY_CHECK_FAILED", "Итоговый снимок не найден")
+    options = db.scalars(
+        select(ElectionOption)
+        .where(ElectionOption.election_id == election.id)
+        .order_by(ElectionOption.position)
+    )
     return {
         "election_id": str(election.id),
         "title": election.title,
+        "options": [
+            {"id": str(option.id), "label": option.label, "position": option.position}
+            for option in options
+        ],
         "results": result.payload,
         "checkpoint": checkpoint_data(checkpoint),
         "public_key": KeyProvider().public_data(),
