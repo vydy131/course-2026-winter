@@ -27,7 +27,7 @@ from app.modules.verification.service import register_public_key, verify_chain
 
 
 def test_parallel_submissions_create_only_one_ballot() -> None:
-    raw_token = "parallel-test-token-with-enough-entropy-123456789"
+    raw_token = f"parallel-test-token-with-enough-entropy-{uuid.uuid4()}"
     with SessionLocal() as db:
         user = User(
             email=f"parallel-{uuid.uuid4()}@example.org",

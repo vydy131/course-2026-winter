@@ -70,7 +70,19 @@ def checkpoint_data(checkpoint: SignedCheckpoint) -> dict[str, object]:
     return {"payload": checkpoint.payload, "signature": base64url(checkpoint.signature)}
 
 
-def build_export(db: Session, election: Election, keys: KeyProvider) -> dict[str, object]:
+def public_key_data(db: Session, election: Election) -> dict[str, str]:
+    key = db.get(VerificationKey, election.signing_key_id)
+    if key is None:
+        raise DomainError(409, "INTEGRITY_CHECK_FAILED", "Публичный ключ не найден")
+    return {
+        "algorithm": key.algorithm,
+        "fingerprint": key.fingerprint.hex(),
+        "key_id": key.key_id,
+        "value": base64url(key.public_key),
+    }
+
+
+def build_export(db: Session, election: Election) -> dict[str, object]:
     options = list(
         db.scalars(select(ElectionOption).where(ElectionOption.election_id == election.id))
     )
@@ -97,7 +109,7 @@ def build_export(db: Session, election: Election, keys: KeyProvider) -> dict[str
         ],
         "results": result.payload,
         "checkpoint": checkpoint_data(checkpoint),
-        "public_key": keys.public_data(),
+        "public_key": public_key_data(db, election),
     }
 
 

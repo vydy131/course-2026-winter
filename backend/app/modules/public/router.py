@@ -17,8 +17,12 @@ from app.models import (
     ElectionStatus,
     SignedCheckpoint,
 )
-from app.modules.verification.crypto import KeyProvider
-from app.modules.verification.service import build_export, checkpoint_data, verify_chain
+from app.modules.verification.service import (
+    build_export,
+    checkpoint_data,
+    public_key_data,
+    verify_chain,
+)
 
 router = APIRouter(prefix="/api/v1/public/elections/{election_id}", tags=["public"])
 
@@ -51,7 +55,7 @@ def results(election_id: uuid.UUID, db: Session = Depends(get_db)) -> dict[str, 
         ],
         "results": result.payload,
         "checkpoint": checkpoint_data(checkpoint),
-        "public_key": KeyProvider().public_data(),
+        "public_key": public_key_data(db, election),
     }
 
 
@@ -90,7 +94,7 @@ def registry(
 @router.get("/export.json")
 def export_json(election_id: uuid.UUID, db: Session = Depends(get_db)) -> Response:
     election = published(db, election_id)
-    document = build_export(db, election, KeyProvider())
+    document = build_export(db, election)
     assert election.head_hash is not None
     return Response(
         content=json.dumps(document, ensure_ascii=False, indent=2),
@@ -130,8 +134,8 @@ def export_csv(election_id: uuid.UUID, db: Session = Depends(get_db)) -> Respons
 
 @router.get("/verification-key")
 def verification_key(election_id: uuid.UUID, db: Session = Depends(get_db)) -> dict[str, str]:
-    published(db, election_id)
-    return KeyProvider().public_data()
+    election = published(db, election_id)
+    return public_key_data(db, election)
 
 
 @router.post("/verify")
@@ -143,5 +147,5 @@ def verify(election_id: uuid.UUID, db: Session = Depends(get_db)) -> dict[str, o
         "valid": True,
         "ballot_count": election.last_ballot_sequence,
         "head_hash": election.head_hash.hex(),
-        "fingerprint": KeyProvider().fingerprint().hex(),
+        "fingerprint": public_key_data(db, election)["fingerprint"],
     }
