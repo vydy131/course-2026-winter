@@ -23,16 +23,20 @@ from app.modules.verification.crypto import (
 
 
 def register_public_key(db: Session, keys: KeyProvider) -> None:
-    if db.get(VerificationKey, keys.key_id) is None:
-        db.add(
-            VerificationKey(
-                key_id=keys.key_id,
-                algorithm="Ed25519",
-                public_key=keys.public_bytes(),
-                fingerprint=keys.fingerprint(),
-            )
+    existing = db.get(VerificationKey, keys.key_id)
+    if existing is not None:
+        if existing.public_key != keys.public_bytes():
+            raise DomainError(409, "KEY_MISMATCH", "Идентификатор уже связан с другим ключом")
+        return
+    db.add(
+        VerificationKey(
+            key_id=keys.key_id,
+            algorithm="Ed25519",
+            public_key=keys.public_bytes(),
+            fingerprint=keys.fingerprint(),
         )
-        db.commit()
+    )
+    db.commit()
 
 
 def ensure_checkpoint(db: Session, election: Election, keys: KeyProvider) -> SignedCheckpoint:
