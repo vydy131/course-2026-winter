@@ -114,6 +114,16 @@ uv run ruff check .
 
 Backend-тесты используют PostgreSQL проекта. Перед ними должны быть запущены `docker compose up -d db` и применены миграции `cd backend && uv run alembic upgrade head`.
 
+Браузерные E2E запускаются после `./scripts/start.sh` и заполнения демонстрационных данных:
+
+```bash
+cd frontend
+npx playwright install chromium
+npm run test:e2e
+```
+
+Тесты проверяют подачу голоса и квитанцию (либо повторное использование права), публичные результаты, экспорт без email и мобильный viewport 390 px. Фактические скриншоты сохраняются в `attachments/screenshots/`.
+
 ## Структура
 
 ```text
