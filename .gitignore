@@ -7,6 +7,9 @@
 .DS_Store
 Thumbs.db
 
+# AI working files (kept locally)
+ai/
+
 # Environment and secrets
 .env
 .env.*
