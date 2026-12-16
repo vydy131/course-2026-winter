@@ -152,5 +152,8 @@ course-winter-2026/
 - [Проектная документация](docs/design/README.md)
 - [Протокол верификации](docs/design/verification-protocol.md)
 - [План тестирования](docs/design/test-plan.md)
+- [Пояснительная записка DOCX](docs/report/Transparent_Vote_Report.docx)
+- [Пояснительная записка PDF](docs/report/Transparent_Vote_Report.pdf)
+- [Проверка пояснительной записки](docs/report/VALIDATION.md)
 
 Секреты, `.env`, PEM-ключи, зависимости и локальные настройки IDE не добавляются в Git.

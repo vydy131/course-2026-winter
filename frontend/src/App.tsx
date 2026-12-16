@@ -30,7 +30,6 @@ function Layout({ session, onLogout, children }: { session: Session | null; onLo
       </div>
     </header>
     <main className="page">{children}</main>
-    <footer>Учебный прототип с открытой проверкой реестра</footer>
   </>;
 }
 

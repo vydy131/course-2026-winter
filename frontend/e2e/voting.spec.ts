@@ -28,7 +28,7 @@ async function publishedElectionId(page: import('@playwright/test').Page) {
 }
 
 test('voter can cast a ballot, save and verify a receipt', async ({ page }) => {
-  await login(page, 'voter1@demo.example', 'DemoVoter123!');
+  await login(page, 'voter2@demo.example', 'DemoVoter123!');
   await page.screenshot({ path: path.join(screenshots, 'e2e-elections.png'), fullPage: true });
   await page.locator('a.election').filter({ hasText: 'DEMO: Активное голосование' }).click();
   const choice = page.getByRole('radio').first();
