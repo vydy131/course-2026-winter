@@ -55,6 +55,17 @@ test('voter can cast a ballot, save and verify a receipt', async ({ page }) => {
   }
 });
 
+test('organizer can generate an aggregated AI-assisted summary', async ({ page }) => {
+  await login(page, 'organizer@demo.example', 'DemoOrganizer123!');
+  await page.getByRole('link', { name: 'Организация' }).click();
+  const card = page.locator('.card').filter({ hasText: 'DEMO: Опубликованное голосование' });
+  await card.getByRole('button', { name: 'Сформировать AI-отчёт' }).click();
+  await expect(card.getByRole('heading', { name: 'Итоговый отчёт' })).toBeVisible();
+  await expect(card.getByText('Локальное автоматическое резюме')).toBeVisible();
+  await expect(card.getByText('подано 3 из 3')).toBeVisible();
+  await page.screenshot({ path: path.join(screenshots, 'e2e-ai-summary.png'), fullPage: true });
+});
+
 test('published results and verification data are publicly accessible', async ({ page }) => {
   const id = await publishedElectionId(page);
   await page.goto(`/public/elections/${id}`);

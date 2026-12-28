@@ -5,6 +5,7 @@ import { api } from './api';
 import type { Election, Receipt, Results, Role, User } from './types';
 
 interface Session { token: string; user: User }
+interface AiReport { summary: string; source: 'local_fallback' | 'openai_compatible'; model: string }
 
 const date = (value: string) => new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 const statusText: Record<Election['status'], string> = {
@@ -161,6 +162,7 @@ function PublicResults() {
 
 function Organizer({ session }: { session: Session | null }) {
   const [items, setItems] = useState<Election[]>([]); const [error, setError] = useState<unknown>(null); const [showForm, setShowForm] = useState(false);
+  const [reports, setReports] = useState<Record<string, AiReport>>({}); const [reportBusy, setReportBusy] = useState<string | null>(null);
   const load = useCallback(() => session && api<{ items: Election[] }>('/elections?scope=organized', { token: session.token }).then(data => setItems(data.items)).catch(setError), [session]);
   useEffect(() => { void load(); }, [load]);
   if (!session) return <Navigate to="/login" />;
@@ -176,9 +178,16 @@ function Organizer({ session }: { session: Session | null }) {
     } catch (reason) { setError(reason); }
   };
   const publish = async (id: string) => { try { await api(`/elections/${id}/publish`, { method: 'POST', token: session.token }); load(); } catch (reason) { setError(reason); } };
+  const createReport = async (id: string) => {
+    setReportBusy(id); setError(null);
+    try {
+      const report = await api<AiReport>(`/elections/${id}/ai-summary`, { method: 'POST', token: session.token });
+      setReports(current => ({ ...current, [id]: report }));
+    } catch (reason) { setError(reason); } finally { setReportBusy(null); }
+  };
   return <><div className="heading"><h1>Панель организатора</h1><button className="button" onClick={() => setShowForm(!showForm)}>Новое голосование</button></div><Message error={error} />
     {showForm && <form className="card" onSubmit={create}><h2>Создание и планирование</h2><label>Название<input name="title" required /></label><label>Описание<textarea name="description" /></label><div className="two"><label>Открытие<input name="opens_at" type="datetime-local" required /></label><label>Закрытие<input name="closes_at" type="datetime-local" required /></label></div><div className="two"><label>Первый вариант<input name="option_a" required /></label><label>Второй вариант<input name="option_b" required /></label></div><label>UUID участников через запятую<textarea name="user_ids" required /></label><small>Участники должны быть зарегистрированы. UUID доступен администратору в списке пользователей.</small><button className="button">Создать и запланировать</button></form>}
-    <div className="grid">{items.map(item => <div className="card" key={item.id}><span className={`badge ${item.status.toLowerCase()}`}>{statusText[item.status]}</span><h2>{item.title}</h2><p>Бюллетеней: {item.ballot_count}</p>{item.status === 'CLOSED' && <button className="button" onClick={() => publish(item.id)}>Опубликовать</button>}{item.status === 'PUBLISHED' && <Link to={`/public/elections/${item.id}`}>Открыть результаты</Link>}</div>)}</div>
+    <div className="grid">{items.map(item => <div className="card" key={item.id}><span className={`badge ${item.status.toLowerCase()}`}>{statusText[item.status]}</span><h2>{item.title}</h2><p>Бюллетеней: {item.ballot_count}</p>{item.status === 'CLOSED' && <button className="button" onClick={() => publish(item.id)}>Опубликовать</button>}{item.status === 'PUBLISHED' && <Link to={`/public/elections/${item.id}`}>Открыть результаты</Link>}{(item.status === 'CLOSED' || item.status === 'PUBLISHED') && <button className="button secondary" disabled={reportBusy === item.id} onClick={() => createReport(item.id)}>{reportBusy === item.id ? 'Формирование…' : 'Сформировать AI-отчёт'}</button>}{reports[item.id] && <div className="ai-report"><h3>Итоговый отчёт</h3><p>{reports[item.id].summary}</p><small>{reports[item.id].source === 'openai_compatible' ? `AI-модель: ${reports[item.id].model}` : 'Локальное автоматическое резюме'}</small></div>}</div>)}</div>
   </>;
 }
 

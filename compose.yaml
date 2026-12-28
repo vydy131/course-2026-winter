@@ -25,6 +25,11 @@ services:
       SIGNING_PRIVATE_KEY_PATH: /run/keys/ed25519-private.pem
       SIGNING_KEY_ID: ${SIGNING_KEY_ID:-local-2026-01}
       CORS_ORIGINS: http://localhost:8080
+      AI_ENABLED: ${AI_ENABLED:-false}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-30}
     volumes:
       - ./backend/keys/ed25519-private.pem:/run/keys/ed25519-private.pem:ro
     ports:

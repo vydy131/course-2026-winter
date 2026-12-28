@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     signing_private_key_path: str = "./keys/ed25519-private.pem"
     signing_key_id: str = "local-2026-01"
     cors_origins: str = "http://localhost:5173"
+    ai_enabled: bool = False
+    ai_base_url: str = "https://api.openai.com/v1"
+    ai_api_key: str = ""
+    ai_model: str = "gpt-4o-mini"
+    ai_timeout_seconds: float = 30.0
 
     @property
     def cors_origin_list(self) -> list[str]:

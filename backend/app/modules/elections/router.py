@@ -20,6 +20,7 @@ from app.models import (
     UserRole,
 )
 from app.modules.elections.schemas import CancelInput, ElectionInput, EligibilityInput, OptionsInput
+from app.modules.insights.service import generate_summary
 from app.modules.verification.crypto import KeyProvider, config_snapshot, hash_bytes
 from app.modules.verification.service import ensure_checkpoint, register_public_key, verify_chain
 
@@ -387,6 +388,20 @@ def turnout(
         "turnout_percent": round(voted * 100 / eligible, 2) if eligible else 0,
         "as_of": datetime.now(UTC).isoformat(),
     }
+
+
+@router.post("/{election_id}/ai-summary")
+def create_ai_summary(
+    election_id: uuid.UUID,
+    user: User = Depends(require_roles(UserRole.ORGANIZER)),
+    db: Session = Depends(get_db),
+) -> dict[str, object]:
+    election = get_owned(db, election_id, user)
+    if election.status not in (ElectionStatus.CLOSED, ElectionStatus.PUBLISHED):
+        raise DomainError(
+            409, "ELECTION_INVALID_STATE", "Отчёт доступен после закрытия голосования"
+        )
+    return generate_summary(db, election)
 
 
 @router.post("/{election_id}/publish")

@@ -1,5 +1,6 @@
 import os
 import tempfile
+import uuid
 from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
@@ -16,3 +17,4 @@ key_path.write_bytes(
     )
 )
 os.environ["SIGNING_PRIVATE_KEY_PATH"] = str(key_path)
+os.environ["SIGNING_KEY_ID"] = f"test-{uuid.uuid4()}"

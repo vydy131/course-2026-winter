@@ -53,7 +53,7 @@ def test_parallel_submissions_create_only_one_ballot() -> None:
         register_public_key(db, KeyProvider())
         election.config_hash = hash_bytes(config_snapshot(election, [option, second]))
         election.head_hash = election.config_hash
-        election.signing_key_id = "local-2026-01"
+        election.signing_key_id = KeyProvider().key_id
         election.status = ElectionStatus.ACTIVE
         token = ParticipationToken(
             eligibility_id=eligibility.id,

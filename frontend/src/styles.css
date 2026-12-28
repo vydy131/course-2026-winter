@@ -82,6 +82,9 @@ progress { width: 100%; height: 22px; accent-color: #1d4ed8; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
 .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+.ai-report { margin-top: 18px; padding: 16px; border-left: 4px solid #1d4ed8; background: #eff6ff; border-radius: 8px; }
+.ai-report h3 { margin: 0 0 8px; }
+.ai-report p { margin: 0 0 10px; white-space: pre-line; line-height: 1.55; }
 
 @media (max-width: 760px) {
   .topbar { flex-wrap: wrap; gap: 12px; }
