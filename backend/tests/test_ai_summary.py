@@ -43,6 +43,8 @@ def test_openai_compatible_provider(monkeypatch: Any) -> None:
             ai_api_key="test-key",
             ai_model="test-model",
             ai_timeout_seconds=1,
+            ai_temperature=1.0,
+            ai_max_tokens=1200,
         ),
     )
     monkeypatch.setattr(
@@ -79,6 +81,8 @@ def test_provider_authentication_error(monkeypatch: Any) -> None:
             ai_api_key="invalid-key",
             ai_model="test-model",
             ai_timeout_seconds=1,
+            ai_temperature=1.0,
+            ai_max_tokens=1200,
         ),
     )
     monkeypatch.setattr("app.modules.insights.service.httpx.post", lambda *args, **kwargs: response)

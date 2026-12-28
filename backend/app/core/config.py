@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     ai_api_key: str = ""
     ai_model: str = "gpt-4o-mini"
     ai_timeout_seconds: float = 30.0
+    ai_temperature: float = 1.0
+    ai_max_tokens: int = 2000
 
     @property
     def cors_origin_list(self) -> list[str]:

@@ -88,7 +88,20 @@ AI_MODEL=gpt-4o-mini
 AI_TIMEOUT_SECONDS=30
 ```
 
-Поддерживаются и другие провайдеры с endpoint'ом `/chat/completions`, включая совместимые корпоративные и локальные серверы. Ключ не добавляется в Git. При ошибке провайдера возвращается управляемая ошибка `AI_PROVIDER_ERROR`.
+Поддерживаются и другие провайдеры с endpoint'ом `/chat/completions`, включая совместимые корпоративные и локальные серверы. Ключ не добавляется в Git. При ошибке провайдера возвращается управляемая ошибка `AI_PROVIDER_ERROR`, а при отклонённой аутентификации — `AI_AUTH_ERROR`.
+
+Для **Kimi Code** используется отдельный endpoint:
+
+```env
+AI_ENABLED=true
+AI_BASE_URL=https://api.kimi.com/coding/v1
+AI_API_KEY=your-kimi-code-key
+AI_MODEL=kimi-k3.1-pro
+AI_TEMPERATURE=1.0
+AI_MAX_TOKENS=2000
+```
+
+Kimi Code принимает только `temperature=1.0` для этой модели, а часть лимита расходуется на reasoning, поэтому увеличенный `AI_MAX_TOKENS` предотвращает обрыв итогового текста.
 
 ## Проверка экспорта
 

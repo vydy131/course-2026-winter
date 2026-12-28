@@ -90,8 +90,8 @@ def request_model_summary(prompt: str) -> tuple[str, str]:
             headers={"Authorization": f"Bearer {settings.ai_api_key}"},
             json={
                 "model": settings.ai_model,
-                "temperature": 0.2,
-                "max_tokens": 450,
+                "temperature": settings.ai_temperature,
+                "max_tokens": settings.ai_max_tokens,
                 "messages": [
                     {
                         "role": "system",

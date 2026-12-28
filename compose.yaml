@@ -30,6 +30,8 @@ services:
       AI_API_KEY: ${AI_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
       AI_TIMEOUT_SECONDS: ${AI_TIMEOUT_SECONDS:-30}
+      AI_TEMPERATURE: ${AI_TEMPERATURE:-1.0}
+      AI_MAX_TOKENS: ${AI_MAX_TOKENS:-2000}
     volumes:
       - ./backend/keys/ed25519-private.pem:/run/keys/ed25519-private.pem:ro
     ports:
