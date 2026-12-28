@@ -107,6 +107,19 @@ def request_model_summary(prompt: str) -> tuple[str, str]:
         )
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"].strip()
+    except httpx.HTTPStatusError as error:
+        status = error.response.status_code
+        if status in (401, 403):
+            raise DomainError(
+                502,
+                "AI_AUTH_ERROR",
+                "AI-провайдер отклонил API-ключ. Проверьте ключ и регион endpoint.",
+            ) from error
+        if status == 429:
+            raise DomainError(
+                502, "AI_RATE_LIMITED", "Превышен лимит запросов AI-провайдера"
+            ) from error
+        raise DomainError(502, "AI_PROVIDER_ERROR", "AI-провайдер отклонил запрос") from error
     except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as error:
         raise DomainError(
             502, "AI_PROVIDER_ERROR", "Не удалось получить ответ AI-модели"

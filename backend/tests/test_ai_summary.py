@@ -1,6 +1,7 @@
 from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import pytest
 
 from app.api.errors import DomainError
@@ -67,3 +68,22 @@ def test_missing_api_key_is_reported(monkeypatch: Any) -> None:
         generate_summary(None, None)  # type: ignore[arg-type]
 
     assert error.value.code == "AI_NOT_CONFIGURED"
+
+
+def test_provider_authentication_error(monkeypatch: Any) -> None:
+    response = httpx.Response(401, request=httpx.Request("POST", "https://ai.example/chat"))
+    monkeypatch.setattr(
+        "app.modules.insights.service.get_settings",
+        lambda: SimpleNamespace(
+            ai_base_url="https://ai.example/v1",
+            ai_api_key="invalid-key",
+            ai_model="test-model",
+            ai_timeout_seconds=1,
+        ),
+    )
+    monkeypatch.setattr("app.modules.insights.service.httpx.post", lambda *args, **kwargs: response)
+
+    with pytest.raises(DomainError) as error:
+        request_model_summary("test")
+
+    assert error.value.code == "AI_AUTH_ERROR"
